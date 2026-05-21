@@ -4,7 +4,12 @@ import os
 import sys
 from typing import Any
 
-from app.app import create_genkit_app, define_recipe_generator_flow
+from app.app import (
+    create_genkit_app,
+    define_cvm_chain_flow,
+    define_memory_agent_flow,
+    define_recipe_generator_flow,
+)
 from app.recipe import RecipeInput
 
 
@@ -26,5 +31,7 @@ def main() -> None:
         return
 
     ai = create_genkit_app()
+    define_cvm_chain_flow(ai)
+    define_memory_agent_flow(ai)
     recipe_generator_flow = define_recipe_generator_flow(ai)
     ai.run_main(run_sample(recipe_generator_flow, sys.argv))

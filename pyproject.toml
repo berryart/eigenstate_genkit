@@ -1,12 +1,16 @@
 [project]
 name = "eigenstate-genkit"
 version = "0.1.0"
-description = "A minimal Python Genkit recipe flow."
-requires-python = ">=3.10"
+description = "Python Genkit app with an editable cvm-chain integration."
+requires-python = ">=3.11"
 dependencies = [
+    "cvm-chain>=0.1.0",
     "genkit>=0.5.2",
     "genkit-plugin-google-genai>=0.5.2",
 ]
+
+[tool.uv.sources]
+cvm-chain = { path = "../cvm_chain", editable = true }
 
 [build-system]
 requires = ["hatchling"]
@@ -14,3 +18,6 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/app"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/app/prompts/memory_system.md" = "app/prompts/memory_system.md"

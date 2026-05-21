@@ -1,6 +1,7 @@
 # eigenstate_genkit
 
-A minimal Python Genkit app following the Python preview quickstart.
+Python Genkit app wired to the neighboring `cvm-chain` package through an
+editable local dependency.
 
 ## Source Layout
 
@@ -11,11 +12,24 @@ A minimal Python Genkit app following the Python preview quickstart.
 
 ## Setup
 
-This project uses `uv` and Python 3.10+.
+This project uses `uv` and Python 3.11+.
 
 ```sh
 uv sync
 ```
+
+`cvm-chain` is linked from the neighboring checkout in editable mode through
+`[tool.uv.sources]`, so source changes in `../cvm_chain` are picked up without
+rebuilding this project. Re-run `uv sync` when that package's dependency metadata
+changes.
+
+The Genkit runtime registers:
+
+- `cvm_chain_flow`, which accepts the parsed-object contract from
+  `../cvm_chain/docs/api_use.md` through `CvmChainRequest`.
+- `memory_agent_flow`, which uses `src/app/prompts/memory_system.md` as the
+  request-time system prompt to turn a natural memory request into a
+  `CvmChainPlan`, then executes that plan against trusted runtime chain words.
 
 Run the sample flow with a Gemini API key:
 
